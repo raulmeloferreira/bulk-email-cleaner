@@ -1,0 +1,65 @@
+# ================================================================
+# Bulk Email Cleaner — Personal Settings (EXAMPLE)
+# ================================================================
+# Copy this file as "config.yaml" and fill in your own data.
+# The real config.yaml should NEVER be committed to the repository.
+
+# ----------------------------------------------------------------
+# GENERAL SETTINGS
+# ----------------------------------------------------------------
+
+label: "bulk-email"
+
+# Simulation mode: true  = only logs what would happen, no changes made
+#                  false = applies label / moves to trash for real
+simulation_only: true
+
+# Folder to scan: "INBOX", "SPAM" or "" for all folders
+source_folder: "INBOX"
+
+# How many emails to process per run
+max_emails_per_batch: 200
+
+
+# ----------------------------------------------------------------
+# IDENTITY — emails mentioning any of these will never be marked
+# ----------------------------------------------------------------
+
+# Your email address (emails sent by you are always skipped)
+my_email: "you@gmail.com"
+
+# Personal identifiers — any email mentioning ONE OF THESE
+# in the subject or body will be protected automatically
+personal_identifiers:
+  - "Your Name"
+  - "Last Name"
+  - "you@gmail.com"
+  - "000-00-0000"         # ID / SSN / CPF (formatted)
+  - "000000000"           # ID / SSN / CPF (digits only)
+  - "Your Newsletter"     # if you run a newsletter
+
+
+# ----------------------------------------------------------------
+# TRUSTED DOMAINS
+# Senders from these domains are protected when they do NOT have
+# campaign headers (e.g. List-Unsubscribe)
+# ----------------------------------------------------------------
+
+trusted_domains:
+  # E-commerce
+  - "amazon.com"
+  # Banks & payments
+  - "yourbank.com"
+  - "paypal.com"
+  # Government
+  - "irs.gov"
+  # Big tech
+  - "google.com"
+  - "apple.com"
+  - "microsoft.com"
+  # Travel
+  - "airbnb.com"
+  - "booking.com"
+  # Security
+  - "haveibeenpwned.com"
+  # Add the services you use...
